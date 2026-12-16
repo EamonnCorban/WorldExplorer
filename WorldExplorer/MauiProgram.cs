@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using WorldExplorer.Pages;
 using WorldExplorer.Services;
 
 namespace WorldExplorer;
@@ -18,6 +19,7 @@ public static class MauiProgram
 
         builder.Services.AddSingleton<StorageService>();
         builder.Services.AddSingleton<CountryService>();
+        builder.Services.AddTransient<FavouritesPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();
