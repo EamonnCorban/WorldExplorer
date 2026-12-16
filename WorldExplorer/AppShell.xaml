@@ -17,6 +17,10 @@
             Title="Favourites"
             ContentTemplate="{DataTemplate pages:FavouritesPage}"
             Route="FavouritesPage" />
+        <ShellContent
+            Title="Settings"
+            ContentTemplate="{DataTemplate pages:SettingsPage}"
+            Route="SettingsPage" />
     </TabBar>
 
 </Shell>
