@@ -77,4 +77,29 @@ public class StorageService
             // Avoid crashing if a write fails; caller can handle status if needed
         }
     }
+    private string QuizResultsPath => Path.Combine(FileSystem.AppDataDirectory, "quiz_results.json");
+
+    public async Task<List<QuizRecord>> LoadQuizResultsAsync()
+    {
+        try
+        {
+            if (!File.Exists(QuizResultsPath))
+                return new List<QuizRecord>();
+
+            var json = await File.ReadAllTextAsync(QuizResultsPath);
+            return System.Text.Json.JsonSerializer.Deserialize<List<QuizRecord>>(json) ?? new List<QuizRecord>();
+        }
+        catch
+        {
+            return new List<QuizRecord>();
+        }
+    }
+
+    public async Task SaveQuizResultAsync(QuizRecord record)
+    {
+        var results = await LoadQuizResultsAsync();
+        results.Insert(0, record);
+        var json = System.Text.Json.JsonSerializer.Serialize(results);
+        await File.WriteAllTextAsync(QuizResultsPath, json);
+    }`
 }

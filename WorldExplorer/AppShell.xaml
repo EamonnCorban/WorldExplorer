@@ -21,6 +21,10 @@
             Title="Settings"
             ContentTemplate="{DataTemplate pages:SettingsPage}"
             Route="SettingsPage" />
+        <ShellContent
+            Title="Challenge"
+            ContentTemplate="{DataTemplate pages:ChallengePage}"
+            Route="ChallengePage" />
     </TabBar>
 
-</Shell>
+</Shell> 

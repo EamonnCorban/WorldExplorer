@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="WorldExplorer.Pages.ChallengePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Challenge">
+
+    <ScrollView Padding="16">
+        <VerticalStackLayout Spacing="14">
+            <Label Text="Geography Challenge" FontSize="22" FontAttributes="Bold" />
+            <Label x:Name="StatsLabel" Text="Best: 0% | Average: 0% | Games: 0" FontAttributes="Bold" />
+
+            <Border Padding="14">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="ProgressLabel" Text="Question 1 of 5 | Score: 0" FontSize="13" />
+                    <Label x:Name="QuestionLabel" Text="Tap Start Quiz to begin." FontSize="18" FontAttributes="Bold" />
+
+                    <Button x:Name="Option0Button" Clicked="OnOptionClicked" IsVisible="False" />
+                    <Button x:Name="Option1Button" Clicked="OnOptionClicked" IsVisible="False" />
+                    <Button x:Name="Option2Button" Clicked="OnOptionClicked" IsVisible="False" />
+                    <Button x:Name="Option3Button" Clicked="OnOptionClicked" IsVisible="False" />
+
+                    <Label x:Name="FeedbackLabel" Text="" FontAttributes="Bold" />
+                    <Button x:Name="StartButton" Text="Start New Quiz" Clicked="OnStartClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Recent Results" FontSize="16" FontAttributes="Bold" />
+            <Label x:Name="HistoryLabel" Text="No quiz results saved yet." FontSize="13" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

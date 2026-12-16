@@ -20,6 +20,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<StorageService>();
         builder.Services.AddSingleton<CountryService>();
         builder.Services.AddTransient<FavouritesPage>();
+        builder.Services.AddTransient<ChallengePage>();
 
 #if DEBUG
         builder.Logging.AddDebug();
