@@ -40,7 +40,7 @@ public class CountryService
 
             return (new List<Country>(), "No country data found.");
         }
-        catch
+        catch (Exception ex)
         {
             var fallback = await TryReadCacheAsync();
             if (fallback is { Count: > 0 })
@@ -48,7 +48,7 @@ public class CountryService
                 return (fallback, "Offline: using saved country data.");
             }
 
-            return (new List<Country>(), "Could not load country data. Check your internet.");
+            return (new List<Country>(), $"Error: {ex.Message}");
         }
     }
 

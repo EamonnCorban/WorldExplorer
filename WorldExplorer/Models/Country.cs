@@ -5,29 +5,29 @@ namespace WorldExplorer.Models;
 public class Country
 {
     [JsonPropertyName("name")]
-    public string Name { get; set; } = "Unknown Country";
+    public CountryName? NameInfo { get; set; }
 
-    [JsonPropertyName("capital")]
-    public string Capital { get; set; } = "N/A";
+    [JsonIgnore]
+    public string Name => NameInfo?.Common ?? "Unknown";
 
     [JsonPropertyName("region")]
-    public string Region { get; set; } = "Other";
+    public string? Region { get; set; }
 
-    [JsonPropertyName("subregion")]
-    public string Subregion { get; set; } = "N/A";
+    [JsonPropertyName("capital")]
+    public List<string>? Capitals { get; set; }
+
+    [JsonIgnore]
+    public string Capital => Capitals is { Count: > 0 } ? string.Join(", ", Capitals) : "N/A";
 
     [JsonPropertyName("population")]
     public long Population { get; set; }
+}
 
-    [JsonPropertyName("area")]
-    public double Area { get; set; }
+public class CountryName
+{
+    [JsonPropertyName("common")]
+    public string? Common { get; set; }
 
-    [JsonPropertyName("flag")]
-    public string FlagUrl { get; set; } = string.Empty;
-
-    public bool IsFavourite { get; set; }
-
-    public string DisplayCapital => string.IsNullOrWhiteSpace(Capital) ? "N/A" : Capital;
-    public string DisplayRegion => string.IsNullOrWhiteSpace(Region) ? "Other" : Region;
-    public bool HasFlag => !string.IsNullOrWhiteSpace(FlagUrl);
+    [JsonPropertyName("official")]
+    public string? Official { get; set; }
 }
