@@ -38,5 +38,13 @@
         </HorizontalStackLayout>
 
         <Button Text="Save Settings" Clicked="OnSaveClicked" />
+        <Label Text="Explorer Profile Image" FontAttributes="Bold" />
+        <Border WidthRequest="120" HeightRequest="120" HorizontalOptions="Start">
+            <Image x:Name="ProfileImage" Aspect="AspectFill" />
+        </Border>
+        <HorizontalStackLayout Spacing="10">
+            <Button Text="Choose Image" Clicked="OnPickImageClicked" />
+            <Button Text="Clear Image" Clicked="OnClearImageClicked" />
+        </HorizontalStackLayout>
     </VerticalStackLayout>
 </ContentPage>

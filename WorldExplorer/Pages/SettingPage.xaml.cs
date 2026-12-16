@@ -42,4 +42,48 @@ public partial class SettingsPage : ContentPage
         await _storageService.SaveSettingsAsync(settings);
         await DisplayAlertAsync("Saved", "Your settings have been saved.", "OK");
     }
+    private async Task LoadSavedImageAsync()
+    {
+        var savedPath = await _storageService.LoadCustomImagePathAsync();
+        ProfileImage.Source = !string.IsNullOrWhiteSpace(savedPath)
+            ? ImageSource.FromFile(savedPath)
+            : null;
+    }
+
+    private async void OnPickImageClicked(object sender, EventArgs e)
+    {
+        try
+        {
+            var result = await FilePicker.Default.PickAsync(new PickOptions
+            {
+                PickerTitle = "Select an image",
+                FileTypes = FilePickerFileType.Images
+            });
+
+            if (result is null)
+                return;
+
+            await using var sourceStream = await result.OpenReadAsync();
+            var extension = Path.GetExtension(result.FileName);
+            if (string.IsNullOrWhiteSpace(extension))
+                extension = ".png";
+
+            var destPath = Path.Combine(FileSystem.AppDataDirectory, $"explorer_avatar{extension}");
+            await using var destStream = File.Create(destPath);
+            await sourceStream.CopyToAsync(destStream);
+
+            await _storageService.SaveCustomImagePathAsync(destPath);
+            ProfileImage.Source = ImageSource.FromFile(destPath);
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Image Error", $"Could not load image: {ex.Message}", "OK");
+        }
+    }
+
+    private async void OnClearImageClicked(object sender, EventArgs e)
+    {
+        await _storageService.SaveCustomImagePathAsync(null);
+        ProfileImage.Source = null;
+    }
 }

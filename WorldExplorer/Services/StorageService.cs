@@ -101,5 +101,41 @@ public class StorageService
         results.Insert(0, record);
         var json = System.Text.Json.JsonSerializer.Serialize(results);
         await File.WriteAllTextAsync(QuizResultsPath, json);
-    }`
+    }
+    private string CustomImagePathFile => Path.Combine(FileSystem.AppDataDirectory, "custom_image_path.txt");
+
+    public async Task<string?> LoadCustomImagePathAsync()
+    {
+        try
+        {
+            if (!File.Exists(CustomImagePathFile))
+                return null;
+
+            var path = (await File.ReadAllTextAsync(CustomImagePathFile)).Trim();
+            return !string.IsNullOrWhiteSpace(path) && File.Exists(path) ? path : null;
+        }
+        catch
+        {
+            return null;
+        }
+    }
+
+    public async Task SaveCustomImagePathAsync(string? path)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                if (File.Exists(CustomImagePathFile))
+                    File.Delete(CustomImagePathFile);
+                return;
+            }
+
+            await File.WriteAllTextAsync(CustomImagePathFile, path);
+        }
+        catch
+        {
+            // Avoid crashing on storage errors
+        }
+    }
 }
