@@ -25,6 +25,6 @@
             Title="Challenge"
             ContentTemplate="{DataTemplate pages:ChallengePage}"
             Route="ChallengePage" />
-    </TabBar>
 
+    </TabBar>
 </Shell> 

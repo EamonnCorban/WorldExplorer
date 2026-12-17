@@ -1,5 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
-using WorldExplorer.Pages;
+﻿using WorldExplorer.Pages;
 using WorldExplorer.Services;
 
 namespace WorldExplorer;
@@ -17,14 +16,15 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        builder.Services.AddSingleton<StorageService>();
+        // Services
         builder.Services.AddSingleton<CountryService>();
-        builder.Services.AddTransient<FavouritesPage>();
-        builder.Services.AddTransient<ChallengePage>();
+        builder.Services.AddSingleton<StorageService>();
 
-#if DEBUG
-        builder.Logging.AddDebug();
-#endif
+        // Pages
+        builder.Services.AddTransient<FavouritesPage>();
+        builder.Services.AddTransient<SettingsPage>();
+        builder.Services.AddTransient<ChallengePage>();
+        builder.Services.AddTransient<DetailsPage>();
 
         return builder.Build();
     }

@@ -1,10 +1,12 @@
-﻿namespace WorldExplorer
+﻿using WorldExplorer.Pages;
+
+namespace WorldExplorer;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        Routing.RegisterRoute(nameof(DetailsPage), typeof(DetailsPage));
     }
 }

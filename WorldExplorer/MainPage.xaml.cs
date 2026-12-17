@@ -128,6 +128,10 @@ public partial class MainPage : ContentPage
         {
             await DisplayAlertAsync(selected.Name ?? "Country Details", details, "OK");
         }
+        await Shell.Current.GoToAsync(nameof(Pages.DetailsPage), new Dictionary<string, object>
+        {
+            ["Country"] = selected
+        });
     }
 
 }
